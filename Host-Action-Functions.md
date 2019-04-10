@@ -1,6 +1,10 @@
 Action functions are the commands that you can call on a host object. Combinations of these commands allow you to create
 action functions that achieve complex tasks. This page documents the action functions that are available and how to use them
-## _host_.run
+- [_host_.run(*arg, **kwargs)](#hostrun)
+- [_host_.put(*arg, **kwargs)](#hostput)
+- [_host_.get(*arg, **kwargs)](#hostget)
+
+## _host_.run(*arg, **kwargs)
 
 Run commands on the remote host.
 
@@ -24,7 +28,37 @@ def run(self, command: str, stdin=None, sudo=False, silent=True, interactive=Fal
 This function return the [standard return format](#standard-return-format).
 
 
+## _host_.put(*args, **kwargs)
+Push a local file (via SCP) onto the remote host.
 
+```python
+def put(self, local, remote, sudo=False, tmp=None) -> dict:
+```
+
+### Arguments
+- `local` _(str)_: the local file path to send
+- `remote` _(str)_: the remote location to store the file
+- `sudo` _(bool, optional)_: Needed to copy the file into a privileged location
+- `tmp` _(str, optional)_: If using sudo, the temporary location to write to, needs to be accessible to the unprivileged user. _Defaults to "/tmp/det_tmp_file"_
+
+### Returns
+This function return the [standard return format](#standard-return-format).
+
+## _host_.get(*args, **kwargs)
+Download a file (via SCP) from the remote host.
+
+```python
+def get(self, remote, local, sudo=False, tmp=None) -> dict:
+```
+
+### Arguments
+- `remote` _(str)_: the remote location to get the file from
+- `local` _(str)_: the local file path to save the file to
+- `sudo` _(bool, optional)_: Needed to get the file from a privileged location
+- `tmp` _(str, optional)_: If using sudo, the temporary location to write to, needs to be accessible to the unprivileged user. _Defaults to "/tmp/det_tmp_file"_
+
+### Returns
+This function return the [standard return format](#standard-return-format).
 
 ## Standard Return Format
 All of the exposed action functions return a dictionary object containing information about the command that was run. This information is output in the following format.
