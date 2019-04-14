@@ -1,10 +1,10 @@
 Action functions are the commands that you can call on a host object. Combinations of these commands allow you to create
 action functions that achieve complex tasks. This page documents the action functions that are available and how to use them
-- [_host_.run(*arg, **kwargs)](#hostrunarg-kwargs)
-- [_host_.put(*arg, **kwargs)](#hostputarg-kwargs)
-- [_host_.get(*arg, **kwargs)](#hostgetarg-kwargs)
+- [_host_.run(*args, **kwargs)](#hostrunargs-kwargs)
+- [_host_.put(*args, **kwargs)](#hostputargs-kwargs)
+- [_host_.get(*args, **kwargs)](#hostgetargs-kwargs)
 
-## _host_.run(*arg, **kwargs)
+## _host_.run(*args, **kwargs)
 
 Run commands on the remote host.
 
