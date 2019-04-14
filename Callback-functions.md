@@ -31,18 +31,19 @@ def on_detcord_begin(detfile="", hosts=[], actions=[], threading=False):
 This callback is called whenever an `@action` is completed.
 
 ```python
-def on_detcord_action(host=[], action=[]):
+def on_detcord_action(host="", action="", return_value=None):
 ```
 
 ### Arguments
 - `host`        _(str)_:  The name of the host that the action was run against
 - `action`      _(str)_:  The name of the action that was being run
+- `return_value` _(obj)_: The return value of the function. __Warning: This type could be anything__
 
 ## on_detcord_action_fail(*args, **kwargs)
 This callback is called whenever an `@action` fails.
 
 ```python
-def on_detcord_action_fail(host=[], action=[], exception=None):
+def on_detcord_action_fail(host="", action="", exception=None):
 ```
 
 ### Arguments
