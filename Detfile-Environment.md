@@ -15,3 +15,12 @@ The `env` however is capable of supporting many different options outlined below
 - [`user` _required_](#user) - The default username to use on each host.
 - [`pass` _required_](#pass) - The default password to use on each host.
 - [`threading` _optional_](#threading) - Whether or not to thread the actions. Each host gets one thread.
+- [`silent` _optional_](#silent) - Whether or not to allow actions to print.
+
+
+## Silent
+You may set 'silent' in the `env` to prevent actions from printing to stdout and stderr. To get the output of the detcord actions, implement the [`on_detcord_action` callback](Callback-functions).
+
+```python
+env['silent'] = True
+```
